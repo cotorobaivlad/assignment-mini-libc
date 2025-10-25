@@ -167,20 +167,55 @@ char *strrstr(const char *haystack, const char *needle) {
 
 void *memcpy(void *destination, const void *source, size_t num) {
 	/* TODO: Implement memcpy(). */
+	size_t i;
+	unsigned char *dest = (unsigned char *)destination;
+	const unsigned char *src = (const unsigned char *)source;
+	for (i = 0; i < num; i++) {
+		dest[i] = src[i];
+	}
 	return destination;
 }
 
 void *memmove(void *destination, const void *source, size_t num) {
 	/* TODO: Implement memmove(). */
+	size_t i;
+	unsigned char *dest = (unsigned char *)destination;
+	const unsigned char *src = (const unsigned char *)source;
+	if (dest == src) {
+		return destination;
+	}
+	if (dest < src) {
+		for (i = num; i > 0; i--) {
+			dest[i - 1] = src[i - 1];
+		}
+	} else {
+		for (i = 0; i < num; i++) {
+			dest[i] = src[i];
+		}
+	}
 	return destination;
 }
 
 int memcmp(const void *ptr1, const void *ptr2, size_t num) {
 	/* TODO: Implement memcmp(). */
-	return -1;
+	const unsigned char *mem1 = ptr1;
+	const unsigned char *mem2 = ptr2;
+	size_t i;
+	for (i = 0; i < num; i++) {
+		if (mem1[i] != mem2[i]) {
+			return (int)mem1[i] - (int)mem2[i] > 0 ? 1 : -1;
+		}
+	}
+	return 0;
 }
 
 void *memset(void *source, int value, size_t num) {
 	/* TODO: Implement memset(). */
+	unsigned char *src = (unsigned char *)source;
+	unsigned char val = (unsigned char)value;
+	size_t i;
+	for (size_t i = 0; i < num; i++) {
+		src[i] = val;
+	}
 	return source;
 }
