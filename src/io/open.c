@@ -14,7 +14,6 @@ int open(const char *filename, int flags, ...) {
 		mod = va_arg(lista, mode_t);
 		va_end(lista);
 	}
-	
 	long valRetur =  syscall(__NR_open, filename, flags, mod);
 	if (valRetur < 0) {
 		errno = -valRetur;
