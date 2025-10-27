@@ -28,11 +28,11 @@ char *strncpy(char *destination, const char *source, size_t len) {
 char *strcat(char *destination, const char *source) {
 	/* TODO: Implement strcat(). */
 	int i = 0;
-	while (destination[i] != NULL) {
+	while (destination[i]) {
 		i++;
 	}
 	int j = 0;
-	while (source[j] != NULL) {
+	while (source[j]) {
 		destination[i] = source[j];
 		i++;
 		j++;
@@ -44,11 +44,11 @@ char *strcat(char *destination, const char *source) {
 char *strncat(char *destination, const char *source, size_t len) {
 	/* TODO: Implement strncat(). */
 	size_t i = 0;
-	while (destination[i] != NULL) {
+	while (destination[i]) {
 		i++;
 	}
 	size_t j = 0;
-	while (source[j] != NULL && j < len) {
+	while (source[j] && j < len) {
 		destination[i] = source[j];
 		i++;
 		j++;
@@ -217,7 +217,7 @@ void *memset(void *source, int value, size_t num) {
 	unsigned char *src = (unsigned char *)source;
 	unsigned char val = (unsigned char)value;
 	size_t i;
-	for (size_t i = 0; i < num; i++) {
+	for (i = 0; i < num; i++) {
 		src[i] = val;
 	}
 	return source;
