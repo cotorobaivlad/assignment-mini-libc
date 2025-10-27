@@ -8,5 +8,10 @@
 int stat(const char *restrict path, struct stat *restrict buf)
 {
 	/* TODO: Implement stat(). */
-	return -1;
+	long resRet = syscall(__NR_stat, path, buf);
+	if (resRet < 0) {
+		errno = -resRet;
+		return -1;
+	}
+	return 0;
 }
